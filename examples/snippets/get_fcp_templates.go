@@ -16,8 +16,8 @@ import (
 func main() {
 	connector := os.Getenv("ZVM_CONNECTOR")
 	if connector == "" {
-		fmt.Println("Please define variable $ZVM_CONNECTOR")
-		return
+		fmt.Fprintln(os.Stderr, "Please define variable $ZVM_CONNECTOR")
+		os.Exit(1)
 	}
 	client := feilong.NewClient(&connector, nil)
 
@@ -25,8 +25,8 @@ func main() {
 	if adminToken != "" {
 		err := client.CreateToken(adminToken)
 		if err != nil {
-			fmt.Println(err.Error())
-			return
+			fmt.Fprintln(os.Stderr, err.Error())
+			os.Exit(1)
 		}
 	}
 
@@ -35,8 +35,8 @@ func main() {
 	//       []string {"45c1d1be-a437-11ef-be87-e1b40fa110c4", "4982739c-a457-11ef-be87-e1b40fa110c4"}
 	result, err := client.GetFCPTemplates(nil, nil, nil, nil)
 	if err != nil {
-		fmt.Println(err.Error())
-		return
+		fmt.Fprintln(os.Stderr, err.Error())
+		os.Exit(1)
 	}
 
 	fmt.Printf("FCP templates:\n")
@@ -44,7 +44,7 @@ func main() {
 		fmt.Printf("\n  Id: %s\n", template.Id)
 		fmt.Printf("    Name: %s\n", template.Name)
 		fmt.Printf("    Description: %s\n", template.Description)
-		if (template.HostDefault) {
+		if template.HostDefault != nil && *template.HostDefault {
 			fmt.Printf("    Host default: true\n")
 		} else {
 			fmt.Printf("    Host default: false\n")

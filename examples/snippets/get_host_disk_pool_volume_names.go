@@ -18,8 +18,8 @@ const lineFormat = "%-20s %s\n"
 func main() {
 	connector := os.Getenv("ZVM_CONNECTOR")
 	if connector == "" {
-		fmt.Println("Please define variable $ZVM_CONNECTOR")
-		return
+		fmt.Fprintln(os.Stderr, "Please define variable $ZVM_CONNECTOR")
+		os.Exit(1)
 	}
 	client := feilong.NewClient(&connector, nil)
 
@@ -27,8 +27,8 @@ func main() {
 	if adminToken != "" {
 		err := client.CreateToken(adminToken)
 		if err != nil {
-			fmt.Println(err.Error())
-			return
+			fmt.Fprintln(os.Stderr, err.Error())
+			os.Exit(1)
 		}
 	}
 
@@ -40,8 +40,8 @@ func main() {
 
 	result, err := client.GetHostDiskPoolVolumeNames(pool)
 	if err != nil {
-		fmt.Println(err.Error())
-		return
+		fmt.Fprintln(os.Stderr, err.Error())
+		os.Exit(1)
 	}
 	fmt.Printf(lineFormat, "Pool", "Volumes")
 	for pool, vol := range result.Output {

@@ -16,8 +16,8 @@ import (
 func main() {
 	connector := os.Getenv("ZVM_CONNECTOR")
 	if connector == "" {
-		fmt.Println("Please define variable $ZVM_CONNECTOR")
-		return
+		fmt.Fprintln(os.Stderr, "Please define variable $ZVM_CONNECTOR")
+		os.Exit(1)
 	}
 	client := feilong.NewClient(&connector, nil)
 
@@ -25,19 +25,20 @@ func main() {
 	if adminToken != "" {
 		err := client.CreateToken(adminToken)
 		if err != nil {
-			fmt.Println(err.Error())
-			return
+			fmt.Fprintln(os.Stderr, err.Error())
+			os.Exit(1)
 		}
 	}
 
 	if len(os.Args) != 2 {
-		fmt.Println("Please specify guest userid")
-		return
+		fmt.Fprintln(os.Stderr, "Please specify guest userid")
+		os.Exit(1)
 	}
 	userid := os.Args[1]
 
 	err := client.StartGuest(userid)
 	if err != nil {
-		fmt.Println(err.Error())
+		fmt.Fprintln(os.Stderr, err.Error())
+		os.Exit(1)
 	}
 }

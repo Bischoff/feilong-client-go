@@ -16,8 +16,8 @@ import (
 func main() {
 	connector := os.Getenv("ZVM_CONNECTOR")
 	if connector == "" {
-		fmt.Println("Please define variable $ZVM_CONNECTOR")
-		return
+		fmt.Fprintln(os.Stderr, "Please define variable $ZVM_CONNECTOR")
+		os.Exit(1)
 	}
 	client := feilong.NewClient(&connector, nil)
 
@@ -25,15 +25,15 @@ func main() {
 	if adminToken != "" {
 		err := client.CreateToken(adminToken)
 		if err != nil {
-			fmt.Println(err.Error())
-			return
+			fmt.Fprintln(os.Stderr, err.Error())
+			os.Exit(1)
 		}
 	}
 
 	result, err := client.SMAPIHealth()
 	if err != nil {
-		fmt.Println(err.Error())
-		return
+		fmt.Fprintln(os.Stderr, err.Error())
+		os.Exit(1)
 	}
 
 	fmt.Printf("Total success:       %d\n", result.Output.TotalSuccess)
@@ -41,7 +41,7 @@ func main() {
 	fmt.Printf("Last success:        %s\n", result.Output.LastSuccess)
 	fmt.Printf("Last fail:           %s\n", result.Output.LastFail)
 	fmt.Printf("Continuous fail:     %d\n", result.Output.ContinuousFail)
-	if result.Output.Healthy {
+	if result.Output.Healthy != nil && *result.Output.Healthy {
 		fmt.Printf("Healthy:             yes\n\n")
 	} else {
 		fmt.Printf("Healthy:             no\n\n")

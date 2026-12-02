@@ -16,8 +16,8 @@ import (
 func main() {
 	connector := os.Getenv("ZVM_CONNECTOR")
 	if connector == "" {
-		fmt.Println("Please define variable $ZVM_CONNECTOR")
-		return
+		fmt.Fprintln(os.Stderr, "Please define variable $ZVM_CONNECTOR")
+		os.Exit(1)
 	}
 	client := feilong.NewClient(&connector, nil)
 
@@ -25,22 +25,22 @@ func main() {
 	if adminToken != "" {
 		err := client.CreateToken(adminToken)
 		if err != nil {
-			fmt.Println(err.Error())
-			return
+			fmt.Fprintln(os.Stderr, err.Error())
+			os.Exit(1)
 		}
 	}
 
 	if len(os.Args) != 2 {
-		fmt.Println("Please specify switch port id")
-		return
+		fmt.Fprintln(os.Stderr, "Please specify switch port id")
+		os.Exit(1)
 	}
 	port := os.Args[1]
 
 	getVSwitchInfoParams := feilong.GetVSwitchInfoParams { PortId: port }
 	result, err := client.GetVSwitchInfo(&getVSwitchInfoParams)
 	if err != nil {
-		fmt.Println(err.Error())
-		return
+		fmt.Fprintln(os.Stderr, err.Error())
+		os.Exit(1)
 	}
 
 	for _, nic := range result.Output {

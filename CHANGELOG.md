@@ -1,3 +1,9 @@
+## 0.1.7 - (unreleased)
+
+BUGS:
+ * use booleans properly in the snippets
+
+
 ## 0.1.6 - 2026-11-01
 
 BUGS:
