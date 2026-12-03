@@ -3,6 +3,7 @@
 BUGS:
  * use booleans properly in the snippets
  * fix FilesizeInBytes field in file import output
+ * GetHostPCIFunctionList() returns a list
 
 FEATURES:
  * add ConfigureGuestNetworkInterfaceIP()

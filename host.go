@@ -286,7 +286,7 @@ type GetHostPCIFunctionListResult struct {
 	Reason		int		`json:"rs"`
 	ErrorMsg	string		`json:"errmsg"`
 	ModuleId	int		`json:"modID"`
-	Output		GetHostPCIFunctionListOutput `json:"output"`
+	Output		[]GetHostPCIFunctionListOutput `json:"output"`
 }
 
 func (c *Client) GetHostPCIFunctionList() (*GetHostPCIFunctionListResult, error) {

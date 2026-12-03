@@ -36,9 +36,12 @@ func main() {
 		os.Exit(1)
 	}
 
-	fmt.Printf("PCIF:                %s\n", result.Output.PCIF)
-	fmt.Printf("Status:              %s\n", result.Output.Status)
-	fmt.Printf("UserId:              %s\n", result.Output.UserId)
-	fmt.Printf("State:               %s\n", result.Output.State)
-	fmt.Printf("Type:                %s\n", result.Output.Type)
+	for _, pcif := range result.Output {
+		fmt.Printf("PCIF:                %s\n", pcif.PCIF)
+		fmt.Printf("Status:              %s\n", pcif.Status)
+		fmt.Printf("UserId:              %s\n", pcif.UserId)
+		fmt.Printf("State:               %s\n", pcif.State)
+		fmt.Printf("Type:                %s\n", pcif.Type)
+		fmt.Println()
+	}
 }
