@@ -3,6 +3,9 @@
 BUGS:
  * use booleans properly in the snippets
 
+FEATURES:
+ * add ConfigureGuestNetworkInterfaceIP()
+
 
 ## 0.1.6 - 2026-11-01
 
