@@ -2,6 +2,7 @@
 
 BUGS:
  * use booleans properly in the snippets
+ * fix FilesizeInBytes field in file import output
 
 FEATURES:
  * add ConfigureGuestNetworkInterfaceIP()
