@@ -64,6 +64,7 @@ The numbers below refer to the section numbers in the [Feilong API documentation
    * 7.6.5 - `GetHostVolumeInfo()`
    * 7.6.6 - `GetHostSSIClusterInfo()`
    * 7.6.7 - `GetHostPCIFunctionList()`
+   * 7.6.8 - `GetHostEvents()`
  * 7.7 - [Images](https://github.com/Bischoff/feilong-client-go/blob/main/images.go)
    * 7.7.1 - `ListImages()`
    * 7.7.2 - `CreateImage()`
