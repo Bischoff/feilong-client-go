@@ -37,6 +37,10 @@ func main() {
 	userid := os.Args[1]
 
 	result, err := client.GetGuestInfo(userid)
+	if feilong.IsNotFound(err) {
+		fmt.Fprintf(os.Stderr, "Guest %s does not exist or is not managed by Feilong\n", userid)
+		os.Exit(1)
+	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err.Error())
 		os.Exit(1)
