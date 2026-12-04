@@ -1,7 +1,7 @@
-## 0.1.7 - (unreleased)
+## 0.1.7 - 2026-12-04
 
 BUGS:
- * use booleans properly in the snippets
+ * use booleans properly in the example snippets
  * fix FilesizeInBytes field in file import output
  * GetHostPCIFunctionList() returns a list
 
