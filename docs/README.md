@@ -6,7 +6,7 @@
 The numbers below refer to the section numbers in the [Feilong API documentation](https://feilong.readthedocs.io/en/latest/restapi.html).
 
  * 7.2 - [Version](https://github.com/Bischoff/feilong-client-go/blob/main/version.go)
-   * 7.2.1 - `GetVersion()`
+   * 7.2.1 - `GetFeilongVersion()`
  * 7.3 - [Token](https://github.com/Bischoff/feilong-client-go/blob/main/token.go)
    * 7.3.1 - `CreateToken()`
  * 7.4 - [SMAPI](https://github.com/Bischoff/feilong-client-go/blob/main/smapi.go)
@@ -91,7 +91,7 @@ The numbers below refer to the section numbers in the [Feilong API documentation
    * 7.9.7 - `GetFCPTemplatesDetails()`
    * 7.9.8 - `GetVolumeFCPUsage()`
    * 7.9.9 - `SetVolumeFCPUsage()`
- * 7.10 - [Files](https://github.com/Bischoff/feilong-client-go/blob/main/file.go)
+ * 7.10 - [Files](https://github.com/Bischoff/feilong-client-go/blob/main/files.go)
    * 7.10.1 - `ImportFile()`
    * 7.10.2 - `ExportFile()`
 
