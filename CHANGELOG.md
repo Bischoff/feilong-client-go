@@ -1,4 +1,4 @@
-## 0.1.9 - (unreleased)
+## 0.1.9 - 2026-12-04
 
 FEATURES:
  * add APIError and HTTP status helpers like IsNotFound()
