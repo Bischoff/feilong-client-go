@@ -9,6 +9,7 @@ package feilong
 import (
 	"fmt"
 	"bytes"
+	"errors"
 	"io/ioutil"
 	"net/http"
 	"time"
@@ -42,6 +43,47 @@ func NewClient(connector *string, timeout *time.Duration) (*Client) {
 
 	return &c
 }
+
+// Error returned when Feilong answers with an HTTP status other than 200
+type APIError struct {
+	StatusCode	int
+	Body		string
+}
+
+func (e *APIError) Error() string {
+	return fmt.Sprintf("HTTP status: %d, body: %s", e.StatusCode, e.Body)
+}
+
+// HTTP 400, for example an invalid parameter
+func IsBadRequest(err error) bool {
+	return isStatus(err, http.StatusBadRequest)
+}
+
+// HTTP 401, for example an expired token
+func IsUnauthorized(err error) bool {
+	return isStatus(err, http.StatusUnauthorized)
+}
+
+// HTTP 404, for example a guest that does not exist
+func IsNotFound(err error) bool {
+	return isStatus(err, http.StatusNotFound)
+}
+
+// HTTP 409, for example a guest that is not in the right power state
+func IsConflict(err error) bool {
+	return isStatus(err, http.StatusConflict)
+}
+
+// HTTP 501, a function that is not implemented on this z/VM system
+func IsNotImplemented(err error) bool {
+	return isStatus(err, http.StatusNotImplemented)
+}
+
+// HTTP 503, a service that is temporarily unavailable
+func IsServiceUnavailable(err error) bool {
+	return isStatus(err, http.StatusServiceUnavailable)
+}
+
 
 // For internal use
 func (c *Client) doRequest(method string, path string, params []byte) ([]byte, error) {
@@ -78,7 +120,7 @@ func (c *Client) doRequest(method string, path string, params []byte) ([]byte, e
 	}
 
 	if res.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("HTTP status: %d, body: %s", res.StatusCode, body)
+		return nil, &APIError{ StatusCode: res.StatusCode, Body: string(body) }
 	}
 
 	if c.Token != nil {
@@ -88,4 +130,9 @@ func (c *Client) doRequest(method string, path string, params []byte) ([]byte, e
 	}
 
 	return body, nil
+}
+
+func isStatus(err error, status int) bool {
+	var apiErr *APIError
+	return errors.As(err, &apiErr) && apiErr.StatusCode == status
 }

@@ -94,3 +94,18 @@ The numbers below refer to the section numbers in the [Feilong API documentation
  * 7.10 - [Files](https://github.com/Bischoff/feilong-client-go/blob/main/file.go)
    * 7.10.1 - `ImportFile()`
    * 7.10.2 - `ExportFile()`
+
+
+## Error Management
+
+When Feilong answers with an HTTP status other than 200, the functions return an `*APIError`
+with the HTTP status code and the body of the answer.
+
+The following functions tell whether an error is a given HTTP answer:
+
+ * `IsBadRequest(err)`: 400, for example an invalid parameter
+ * `IsUnauthorized(err)`: 401, for example an expired token
+ * `IsNotFound(err)`: 404, for example a guest that does not exist
+ * `IsConflict(err)`: 409, for example a guest that is not in the right power state
+ * `IsNotImplemented(err)`: 501, a function that is not implemented on this z/VM system
+ * `IsServiceUnavailable(err)`: 503, a service that is temporarily unavailable
