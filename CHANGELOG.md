@@ -1,5 +1,9 @@
 ## 0.2.0 - (unreleased)
 
+FEATURES:
+ * StartGuest(), StopGuest() and SoftStopGuest() accept timeout parameters
+   (this breaks compatibility: pass nil to keep the previous behaviour)
+
 
 ## 0.1.9 - 2026-12-04
 
@@ -44,7 +48,7 @@ FEATURES:
 ## 0.1.5 - 2026-01-09
 
 BUGS:
- * booleans did not alsways get marshalled into json
+ * booleans did not always get marshalled into json
 
 FEATURES:
  * add parameter to CreateGuestNetworkInterface()

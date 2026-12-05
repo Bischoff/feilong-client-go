@@ -758,28 +758,64 @@ func (c *Client) ConfigureGuestNetworkInterfaceIP(userid string, params *Configu
 
 // https://feilong.readthedocs.io/en/latest/restapi.html#start-guest
 
-func (c *Client) StartGuest(userid string) error {
-	params := simpleAction { Action: "start" }
+// params may be nil. Timeout: seconds to wait until the guest is reachable (0: do not wait).
+type StartGuestParams struct {
+	Timeout		int		`json:"timeout,omitempty"`
+}
 
-	return c.doAction(userid, &params)
+func (c *Client) StartGuest(userid string, params *StartGuestParams) error {
+	action := simpleAction { Action: "start" }
+	if params != nil {
+		action.Timeout = params.Timeout
+	}
+
+	return c.doAction(userid, &action)
 }
 
 
 // https://feilong.readthedocs.io/en/latest/restapi.html#stop-guest
 
-func (c *Client) StopGuest(userid string) error {
-	params := simpleAction { Action: "stop" }
+// params may be nil. Timeout: maximum seconds to wait until the guest is logged off,
+// PollInterval: seconds between two checks (0: Feilong default). Same HTTP limits
+// as SoftStopGuest().
+type StopGuestParams struct {
+	Timeout		int		`json:"timeout,omitempty"`
+	PollInterval	int		`json:"poll_interval,omitempty"`
+}
 
-	return c.doAction(userid, &params)
+func (c *Client) StopGuest(userid string, params *StopGuestParams) error {
+	action := simpleAction { Action: "stop" }
+	if params != nil {
+		action.Timeout = params.Timeout
+		action.PollInterval = params.PollInterval
+	}
+
+	return c.doAction(userid, &action)
 }
 
 
 // https://feilong.readthedocs.io/en/latest/restapi.html#softstop-guest
 
-func (c *Client) SoftStopGuest(userid string) error {
-	params := simpleAction { Action: "softstop" }
+// params may be nil. Timeout: maximum seconds to wait until the guest is logged off
+// (0: softstop_timeout from zvmsdk.conf, 120 by default), PollInterval: seconds between
+// two checks (0: softstop_interval, 10 by default). The guest operating system is not
+// interrupted when the timeout expires: Feilong returns an error, the shutdown goes on.
+// The HTTP request stays open while Feilong waits: a timeout above the web server limit
+// (Apache "Timeout", 300 seconds by default) or the client limit (see NewClient()) fails
+// with a gateway or client timeout while the shutdown goes on.
+type SoftStopGuestParams struct {
+	Timeout		int		`json:"timeout,omitempty"`
+	PollInterval	int		`json:"poll_interval,omitempty"`
+}
 
-	return c.doAction(userid, &params)
+func (c *Client) SoftStopGuest(userid string, params *SoftStopGuestParams) error {
+	action := simpleAction { Action: "softstop" }
+	if params != nil {
+		action.Timeout = params.Timeout
+		action.PollInterval = params.PollInterval
+	}
+
+	return c.doAction(userid, &action)
 }
 
 
@@ -1179,8 +1215,12 @@ func (c *Client) RenameGuest(userid string, params *RenameGuestParams) (*RenameG
 
 // For internal use
 
+// Timeout and PollInterval are only used by start, stop and softstop,
+// and left out of the JSON body when zero
 type simpleAction struct {
 	Action		string		`json:"action"`
+	Timeout		int		`json:"timeout,omitempty"`
+	PollInterval	int		`json:"poll_interval,omitempty"`
 }
 
 func (c *Client) doAction(userid string, params *simpleAction) error {

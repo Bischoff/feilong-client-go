@@ -36,7 +36,7 @@ func main() {
 	}
 	userid := os.Args[1]
 
-	err := client.StopGuest(userid)
+	err := client.StopGuest(userid, nil)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err.Error())
 		os.Exit(1)
