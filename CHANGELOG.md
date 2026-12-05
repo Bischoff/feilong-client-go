@@ -1,4 +1,4 @@
-## 0.2.0 - (unreleased)
+## 0.2.0 - 2026-12-05
 
 FEATURES:
  * StartGuest(), StopGuest() and SoftStopGuest() accept timeout parameters
