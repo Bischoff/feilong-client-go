@@ -40,5 +40,5 @@ func main() {
 	for _, s := range result.Output {
 		fmt.Print(s + " ")
 	}
-	fmt.Println("\n")
+	fmt.Print("\n\n")
 }
